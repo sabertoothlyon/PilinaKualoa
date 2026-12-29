@@ -6,8 +6,8 @@
 <title>Pilina Kualoa — Pirate Chart to Kualoa Ranch</title>
 <meta name="description" content="Pilina Kualoa pirate chart: a Spilhaus world ocean map. Tap anywhere to measure nautical miles and bearing to Kualoa Ranch, Oʻahu, and zoom into Hawaiʻi for its storied ports.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<script>try{var _s=JSON.parse(localStorage.getItem("pilina-kualoa-pirate-chart:v1")||"null");if(_s){if(["pirate","kualoa","siov","plain","deep","parchment","lagoon","midnight"].indexOf(_s.theme)>=0)document.documentElement.dataset.theme=_s.theme;if(_s.labels==="off"||_s.labels==="on")document.documentElement.dataset.labels=_s.labels}}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&family=Yellowtail&display=swap" rel="stylesheet">
+<script>try{var _s=JSON.parse(localStorage.getItem("pilina-kualoa-pirate-chart:v1")||"null");if(_s){if(["pirate","kualoa","siov","vice","plain","deep","parchment","lagoon","midnight"].indexOf(_s.theme)>=0)document.documentElement.dataset.theme=_s.theme;if(_s.labels==="off"||_s.labels==="on")document.documentElement.dataset.labels=_s.labels}}catch(e){}</script>
 <style>
 :root{box-sizing:border-box}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -29,6 +29,7 @@ body{display:flex;flex-direction:column}
 #map{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
 #oceanRect{fill:url(#oceanGrad)}
 #oceanGrad stop:first-child{stop-color:var(--ocean1)}
+#oceanGrad stop:nth-child(2){stop-color:var(--oceanMid,var(--ocean1))}
 #oceanGrad stop:last-child{stop-color:var(--ocean2)}
 #land{fill:var(--land);stroke:var(--coast);stroke-width:.8}
 #borders{fill:none;stroke:var(--border);stroke-width:.55;opacity:.75}
@@ -66,7 +67,7 @@ html[data-theme="plain"]{--bg:#e8ecee;--ocean1:#eef2f3;--ocean2:#e3e9eb;--land:#
 html[data-theme="siov"]{--bg:#050911;--ocean1:#0a2a42;--ocean2:#040c16;--land:#0a4a56;--land2:#0a4a56;--border:#12809c;--coast:#2ee6ff;
 --lbl-ocean:#7ab8cc;--lbl-land:#d8ffe0;--lbl-country:#9fd4e6;--grat:rgba(0,212,255,.16);--ink:#e8f6ff;--dim:#7ab8cc;--accent:#00f0ff;--pin:#ffaa00;
 --panel:rgba(0,20,35,.88);--line:rgba(0,212,255,.3);--frame:#00d4ff;--gold:#ffaa00}
-html:not([data-theme="pirate"]):not([data-theme="kualoa"]):not([data-theme="siov"]){--gold:var(--accent)}
+html:not([data-theme="pirate"]):not([data-theme="kualoa"]):not([data-theme="siov"]):not([data-theme="vice"]){--gold:var(--accent)}
 #land{stroke-width:calc(.9px*var(--zs,1))}
 #borders{stroke-width:calc(.55px*var(--zs,1))}
 #grat{stroke-width:calc(.7px*var(--zs,1))}
@@ -127,6 +128,64 @@ html[data-theme="siov"] button:hover{box-shadow:0 0 9px rgba(0,240,255,.35)}
 html[data-theme="siov"] #themes button[aria-pressed="true"],html[data-theme="siov"] #actions button[aria-pressed="true"]{
  background:#00f0ff;color:#03202b;border-color:#00f0ff}
 button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ===== Vice Sunset theme: neon dusk, original styling ===== */
+html[data-theme="vice"]{--bg:#160a2e;--ocean1:#93306f;--oceanMid:#3d1266;--ocean2:#12042b;--land:#241040;--land2:#241040;--border:#19e3d6;--coast:#ff2e9a;
+--lbl-ocean:#8ff7ff;--lbl-land:#ffd1ec;--lbl-country:#ff9ad5;--grat:rgba(255,113,206,.15);--ink:#fff4fb;--dim:#e2bdf2;--accent:#ff4fa3;--pin:#ff2e9a;
+--panel:rgba(26,6,46,.9);--line:rgba(255,46,154,.45);--frame:#ff2e9a;--gold:#ffb347}
+html[data-theme="vice"] body{font-family:'Barlow Condensed','Arial Narrow',system-ui,sans-serif;
+ background:linear-gradient(180deg,#2b0a4a,#160a2e 60%)}
+html[data-theme="vice"] #wrap::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+ background:radial-gradient(70% 42% at 50% 0%,rgba(255,138,61,.20),transparent 70%),
+ radial-gradient(80% 46% at 50% 112%,rgba(25,227,214,.16),transparent 70%)}
+html[data-theme="vice"] #zoom{z-index:3}
+html[data-theme="vice"] #land{stroke-width:calc(1.25px*var(--zs,1));filter:drop-shadow(0 0 3px rgba(255,46,154,.55))}
+html[data-theme="vice"] #borders{opacity:.5}
+html[data-theme="vice"] #frame{filter:drop-shadow(0 0 6px rgba(255,46,154,.7))}
+html[data-theme="vice"] #rhumbs{opacity:.13}
+html[data-theme="vice"] #route{filter:drop-shadow(0 0 6px rgba(255,46,154,.95)) drop-shadow(0 0 2px rgba(25,227,214,.8))}
+html[data-theme="vice"] text{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+html[data-theme="vice"] .lbl-ocean{font-style:normal;font-weight:600;letter-spacing:.34em;text-shadow:0 0 8px rgba(25,227,214,.65)}
+html[data-theme="vice"] .lbl-cont{letter-spacing:.26em;text-shadow:0 0 8px rgba(255,46,154,.55)}
+html[data-theme="vice"] .markerLbl{font-family:'Barlow Condensed','Arial Narrow',sans-serif;letter-spacing:.05em}
+html[data-theme="vice"] #compass{filter:drop-shadow(0 0 9px rgba(255,46,154,.55)) drop-shadow(0 0 3px rgba(25,227,214,.5))}
+html[data-theme="vice"] #compass text{font-family:'Barlow Condensed','Arial Narrow',sans-serif}
+html[data-theme="vice"] #info{background:linear-gradient(90deg,#ff2e9a,#ff8a3d 55%,#19e3d6) top/100% 4px no-repeat,var(--panel);
+ border-color:var(--line);border-radius:18px;box-shadow:0 0 22px rgba(255,46,154,.35),inset 0 0 26px rgba(123,47,247,.18)}
+html[data-theme="vice"] h1{font-family:'Yellowtail',cursive;font-weight:400;font-size:34px;line-height:1.05;padding-right:6px;
+ background:linear-gradient(180deg,#ffe3f4 8%,#ff71ce 52%,#ff8a3d 105%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 7px rgba(255,46,154,.55))}
+html[data-theme="vice"] h1 .sub-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:13.5px;
+ letter-spacing:.3em;color:#8ff7ff;text-shadow:0 0 8px rgba(25,227,214,.6)}
+html[data-theme="vice"] #name{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:21px;letter-spacing:.05em;text-transform:uppercase}
+html[data-theme="vice"] #sub,html[data-theme="vice"] #detail,html[data-theme="vice"] #hint{font-size:15.5px}
+html[data-theme="vice"] #dist{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:38px;letter-spacing:.03em;text-transform:uppercase;
+ background:linear-gradient(180deg,#fff7e8,#ffb347 55%,#ff2e9a);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 2px 8px rgba(255,138,61,.45))}
+html[data-theme="vice"] #brg{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:17px;color:#8ff7ff;text-shadow:0 0 8px rgba(25,227,214,.65)}
+html[data-theme="vice"] #brgSub{font-size:13px}
+html[data-theme="vice"] #voyage{font-size:16px}
+html[data-theme="vice"] #voyage b{color:#ffb347}
+html[data-theme="vice"] #ports summary{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:#ff71ce}
+html[data-theme="vice"] button{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;letter-spacing:.06em;
+ background:rgba(38,10,66,.88);border-color:rgba(255,113,206,.5)}
+html[data-theme="vice"] button:hover{border-color:#19e3d6;box-shadow:0 0 10px rgba(25,227,214,.45)}
+html[data-theme="vice"] #themes button,html[data-theme="vice"] #actions button,html[data-theme="vice"] #portList button{font-size:15px;text-transform:uppercase}
+html[data-theme="vice"] #themes button[aria-pressed="true"],html[data-theme="vice"] #actions button[aria-pressed="true"]{
+ background:linear-gradient(120deg,#ff2e9a,#b832ff);color:#fff;border-color:#ff71ce;box-shadow:0 0 13px rgba(255,46,154,.65)}
+#palms,#wanted{display:none}
+html[data-theme="vice"] #palms{display:block;position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+html[data-theme="vice"] .palm{position:absolute;bottom:-4px;fill:#12042b;stroke:#12042b;stroke-width:6.5;stroke-linecap:round;
+ filter:drop-shadow(0 0 7px rgba(255,46,154,.6));opacity:.92}
+html[data-theme="vice"] .palm path{fill:none}
+html[data-theme="vice"] .palmL{left:4px;height:clamp(76px,19vh,150px)}
+html[data-theme="vice"] .palmR{right:58px;height:clamp(68px,17vh,128px);transform:scaleX(-1);opacity:.8}
+html[data-theme="vice"] #wanted{display:block;position:absolute;top:10px;right:16px;z-index:3;pointer-events:none;
+ font-size:21px;letter-spacing:5px;color:#ffd166;text-shadow:0 0 10px rgba(255,176,71,.85),0 1px 3px #000a}
+html[data-theme="vice"] #wanted .off{color:#fff;opacity:.28;text-shadow:0 1px 3px #000a}
+@media(max-width:640px){html[data-theme="vice"] #info{border-radius:18px 18px 0 0}html[data-theme="vice"] h1{font-size:29px}html[data-theme="vice"] #dist{font-size:32px}
+ html[data-theme="vice"] .palmR{display:none}html[data-theme="vice"] #wanted{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html[data-theme="vice"] #route,html[data-theme="vice"] #land{filter:none}}
+
 /* info panel layout with compass */
 #info{max-height:56dvh;overflow:auto;overscroll-behavior:contain;padding-bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:800px){#info{width:352px;max-height:calc(100dvh - 32px)}}
@@ -158,7 +217,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <svg id="map" viewBox="0 0 1000 1000" role="img" aria-label="Spilhaus world ocean map. Tap to place a pin.">
     <defs>
       <radialGradient id="oceanGrad" cx="58%" cy="62%" r="85%">
-        <stop offset="0%"/><stop offset="100%"/>
+        <stop offset="0%"/><stop offset="55%"/><stop offset="100%"/>
       </radialGradient>
       <clipPath id="sq"><rect x="20" y="20" width="960" height="960"/></clipPath><filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .12 0 0 0 .16 0"/></filter>
     </defs>
@@ -173,6 +232,11 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     </g>
     <rect id="grain" x="20" y="20" width="960" height="960" filter="url(#paper)"/><rect id="frame" x="20" y="20" width="960" height="960"/>
   </svg>
+  <div id="palms" aria-hidden="true">
+    <svg class="palm palmL" viewBox="0 0 120 160"><path d="M58 160C54 112 58 72 71 42M71 42Q42 18 12 34M71 42Q48 10 18 10M71 42Q72 8 50 0M71 42Q96 10 116 20M71 42Q104 30 118 50M71 42Q92 54 98 74"/><circle cx="66" cy="47" r="4.5"/><circle cx="76" cy="47" r="4.5"/></svg>
+    <svg class="palm palmR" viewBox="0 0 120 160"><path d="M58 160C54 112 58 72 71 42M71 42Q42 18 12 34M71 42Q48 10 18 10M71 42Q72 8 50 0M71 42Q96 10 116 20M71 42Q104 30 118 50M71 42Q92 54 98 74"/><circle cx="66" cy="47" r="4.5"/><circle cx="76" cy="47" r="4.5"/></svg>
+  </div>
+  <div id="wanted" aria-hidden="true">★★★<span class="off">★★</span></div>
   <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show whole map">⤢</button></div>
 </div>
 <div id="info" aria-live="polite">
@@ -322,7 +386,7 @@ let pin=null,view={x:0,y:0,w:1000,h:1000},current=null;
    allowed (GitHub Pages); where it is blocked (sandboxed previews) every access
    is caught and the chart simply starts from defaults */
 const STORE_KEY="pilina-kualoa-pirate-chart:v1";
-const THEME_IDS=["pirate","kualoa","siov","plain","deep","parchment","lagoon","midnight"];
+const THEME_IDS=["pirate","kualoa","siov","vice","plain","deep","parchment","lagoon","midnight"];
 const finiteIn=(v,a,b)=>typeof v==="number"&&isFinite(v)&&v>=a&&v<=b;
 function loadSaved(){
   try{
@@ -493,6 +557,14 @@ function draw(){
         transform:`translate(${x} ${y})`,stroke:accent,"stroke-width":2.6*k,"stroke-linecap":"round",fill:"none",opacity:.9});
       if(view.w<=18&&theme!=="plain"&&document.documentElement.dataset.labels!=="off")mk(grp,"text",{x:x+16*k,y:y+4*k,fill:ink,"font-size":13*k,class:"markerLbl",
         style:"text-anchor:start",stroke:panel,"stroke-width":3.5*k,"paint-order":"stroke"},"Kualoa Ranch ⚓");
+    }else if(theme==="vice"){ /* game-style blip: neon disc, white core, pointer notch */
+      mk(grp,"circle",{cx:x,cy:y,r:9.5*k,fill:"none",stroke:"#19e3d6","stroke-width":1.6*k,opacity:.75});
+      mk(grp,"path",{d:`M${x-4.5*k} ${y+6*k}L${x+4.5*k} ${y+6*k}L${x} ${y+13*k}Z`,fill:"#ff2e9a",stroke:"#fff","stroke-width":1.4*k,"stroke-linejoin":"round"});
+      mk(grp,"circle",{cx:x,cy:y,r:6.5*k,fill:"#ff2e9a",stroke:"#fff","stroke-width":1.8*k});
+      mk(grp,"circle",{cx:x,cy:y,r:2.4*k,fill:"#fff"});
+      const showLbl=(m.t===1||(m.t===2&&view.w<=11&&view.w>8.5)||(m.t===3&&view.w<=8.5))&&document.documentElement.dataset.labels!=="off";
+      if(showLbl)mk(grp,"text",{x:x+(m.dx||10)*k,y:y+(m.dy||4)*k,fill:ink,"font-size":12*k,class:"markerLbl",
+        style:`text-anchor:${m.anchor||"start"}`,stroke:panel,"stroke-width":3.5*k,"paint-order":"stroke"},m.n);
     }else{
       mk(grp,"circle",{cx:x,cy:y,r:5*k,fill:theme==="plain"?"#fff":gold,stroke:accent,"stroke-width":1.8*k});
       mk(grp,"circle",{cx:x,cy:y,r:1.8*k,fill:accent});
@@ -512,7 +584,7 @@ function draw(){
   }
   if(!pin)return;
   for(const[x,y]of current.breaks)add("circle",{cx:x,cy:y,r:4*k,fill:"none",stroke:accent,"stroke-width":2*k});
-  if(theme==="siov"&&!reduced){const ping=add("circle",{cx:pin.px,cy:pin.py,r:7*k,fill:"none",stroke:pinC,"stroke-width":2*k,opacity:.85});
+  if((theme==="siov"||theme==="vice")&&!reduced){const ping=add("circle",{cx:pin.px,cy:pin.py,r:7*k,fill:"none",stroke:pinC,"stroke-width":2*k,opacity:.85});
     mk(ping,"animate",{attributeName:"r",values:`${7*k};${30*k}`,dur:"1.8s",repeatCount:"indefinite"});
     mk(ping,"animate",{attributeName:"opacity",values:".85;0",dur:"1.8s",repeatCount:"indefinite"})}
   add("path",{d:"M0 0C-3 -9 -11 -14 -11 -23A11 11 0 1 1 11 -23C11 -14 3 -9 0 0Z",transform:`translate(${pin.px} ${pin.py}) scale(${k})`,fill:pinC,stroke:"#fff","stroke-width":1.5});
@@ -568,7 +640,7 @@ $("zin").onclick=()=>zoom(0.6);$("zout").onclick=()=>zoom(1/0.6);
 $("zfit").onclick=()=>{view={x:0,y:0,w:1000,h:1000};setView()};
 addEventListener("resize",draw);
 const THEMES=[
- ["pirate","Pirate Chart","#ecd9ab"],["kualoa","Kualoa","#0d5a4e"],["siov","Vessel Ops","linear-gradient(135deg,#050911 55%,#00f0ff)"],["plain","Plain","#ffffff"],
+ ["pirate","Pirate Chart","#ecd9ab"],["kualoa","Kualoa","#0d5a4e"],["siov","Vessel Ops","linear-gradient(135deg,#050911 55%,#00f0ff)"],["vice","Vice Sunset","linear-gradient(135deg,#ff2e9a,#ff8a3d 55%,#19e3d6)"],["plain","Plain","#ffffff"],
  ["deep","Deep Ocean","#0d3d5c"],["parchment","Parchment","#b8d0d4"],["lagoon","Lagoon","#0e6b66"],["midnight","Midnight","#14425e"]];
 const themesEl=$("themes");
 for(const[id,label,sw]of THEMES){
