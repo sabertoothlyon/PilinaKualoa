@@ -1,6 +1,6 @@
 # Pilina Kualoa
 
-![Pilina Kualoa](assets/cover.jpg)
+![Pilina Kualoa](assets/cover.svg)
 
 
 Pin to Oʻahu — a Spilhaus world ocean map, rebuilt as crisp SVG.
